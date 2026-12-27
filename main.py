@@ -12,6 +12,8 @@ ENTRY_NAME = "entry.txt"
 
 
 def write_entry() -> None:
+    # The bounty caps the review at 180 characters on one line.
+    assert 1 <= len(REVIEW) <= 180 and "\n" not in REVIEW
     # The grader reads this file as another user, so keep it world-readable.
     output_dir = pathlib.Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
